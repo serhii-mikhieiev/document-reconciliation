@@ -1,0 +1,28 @@
+{
+  "tolerance_percent": "2.5",
+  "order": {
+    "lines": [
+      {
+        "id": "order:1",
+        "sku": "DEMO-SKU-A",
+        "price": "100"
+      }
+    ]
+  },
+  "confirmation": {
+    "lines": [
+      {
+        "id": "confirmation:1",
+        "sku": "DEMO-SKU-A",
+        "price": "98"
+      }
+    ]
+  },
+  "expected": {
+    "status": "OK",
+    "direction": "LOWER",
+    "deviation_percent": "2.0000",
+    "order_evidence_id": "order:1:price",
+    "confirmation_evidence_id": "confirmation:1:price"
+  }
+}
