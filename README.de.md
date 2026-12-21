@@ -1,8 +1,14 @@
 # Belegabgleich
 
+[![CI](https://github.com/serhii-mikhieiev/document-reconciliation/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/serhii-mikhieiev/document-reconciliation/actions/workflows/ci.yml)
+
 `document-reconciliation` · Python · [English](./README.md)
 
 **Wann ist ein anderer Preis trotzdem zulässig?** Belegabgleich prüft die Höhe einer Abweichung und speichert zusätzlich, in welche Richtung sich der Preis geändert hat.
+
+## Vollständiges Projekt und öffentlicher Auszug
+
+Die vollständige Anwendung verbindet PDF-Upload und Stapel, REST-/Webhook-Eingang, lokal getestete IMAP-/SMTP-Verarbeitung, OCR für Scan-PDFs sowie fachliche Prüfung mit Quellenbezug und Korrekturversionen. Der öffentliche Python-Auszug enthält den abgegrenzten Vergleichskern; die vollständige Webanwendung und die Unternehmensanbindung sind darin nicht enthalten.
 
 ## Ein Preis innerhalb der Toleranz
 
@@ -42,6 +48,8 @@ Unter Windows `.venv\Scripts\python.exe` verwenden. Erwartete Ausgabe: `100 → 
 3. **Ergebnis belegen.** Beide Quellpositionen bleiben für die Kontrolle nachvollziehbar.
 
 ## Grenzfälle
+
+[Öffentliches Python-Modul · 11/11 Tests · Stand 190466a](https://github.com/serhii-mikhieiev/document-reconciliation/actions/runs/50499839263)
 
 - Bei einem Bestellpreis von null und einem bestätigten Preis von eins muss das Ergebnis eine Abweichung anzeigen. Eine Division durch null ist unzulässig.
 - Bei mehreren gleich guten Zuordnungen darf die Reihenfolge der Zeilen keine eindeutige Übereinstimmung vortäuschen.

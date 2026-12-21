@@ -1,8 +1,14 @@
 # Belegabgleich
 
+[![CI](https://github.com/serhii-mikhieiev/document-reconciliation/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/serhii-mikhieiev/document-reconciliation/actions/workflows/ci.yml)
+
 `document-reconciliation` · Python · [Deutsch](./README.de.md)
 
 **When is a different price still acceptable?** Belegabgleich checks the size of a price difference and records whether the confirmed price went up or down.
+
+## Full application and public extract
+
+The full application combines PDF upload/batch processing, REST/webhook intake, locally tested IMAP/SMTP processing, OCR for scanned PDFs, and human review with source evidence and correction versions. The public Python extract contains the bounded comparison core; the full web application and enterprise integration are outside this module.
 
 ## A price within tolerance
 
@@ -42,6 +48,8 @@ On Windows use `.venv\Scripts\python.exe`. Expected output: `100 → 98 · LOWER
 3. **Preserve evidence.** Reviewers can trace the result back to both source lines.
 
 ## Edge cases
+
+[Public Python module · 11/11 tests · commit 190466a](https://github.com/serhii-mikhieiev/document-reconciliation/actions/runs/50499839263)
 
 - An order price of zero and a confirmed price of one must produce a difference without dividing by zero.
 - If several assignments are equally good, row order must not turn an ambiguous match into a unique one.
